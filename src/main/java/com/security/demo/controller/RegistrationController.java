@@ -1,10 +1,10 @@
 package com.security.demo.controller;
 
-import com.security.demo.dto.RegistartionRequestDto;
+import com.security.demo.dto.RegistrationRequestDto;
 import com.security.demo.dto.RegistrationResponseDto;
 import com.security.demo.entity.User;
 import com.security.demo.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,11 +12,14 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/register")
 public class RegistrationController {
 
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+
+    public RegistrationController(UserService userService) {
+        this.userService = userService;
+    }
 
     @PostMapping
-    public ResponseEntity<RegistrationResponseDto> registerUser(@RequestBody RegistartionRequestDto request) {
+    public ResponseEntity<RegistrationResponseDto> registerUser(@Valid @RequestBody RegistrationRequestDto request) {
         try {
             User user = userService.registerUser(request);
             RegistrationResponseDto response = new RegistrationResponseDto(user.getUsername() + " registered successfully");
